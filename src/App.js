@@ -1,11 +1,39 @@
-import React, { useState } from "react";
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import CreateSession from './pages/CreateSession';
+// Import other pages as we create them
+// import HostDashboard from './pages/HostDashboard';
+// import JoinSession from './pages/JoinSession';
+// import ParticipantDashboard from './pages/ParticipantDashboard';
+// import Receipt from './pages/Receipt';
+// import ThankYou from './pages/ThankYou';
 
 function App() {
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Dividi il conto della cena 🍽️</h1>
-      <p>Questa è una versione base. Il codice è pronto per essere pubblicato su Vercel!</p>
-    </div>
+    <Router>
+      <Routes>
+        {/* Home - Create Session */}
+        <Route path="/" element={<CreateSession />} />
+
+        {/* Host Dashboard */}
+        {/* <Route path="/host/:sessionId" element={<HostDashboard />} /> */}
+
+        {/* Join Session */}
+        {/* <Route path="/join/:sessionId" element={<JoinSession />} /> */}
+
+        {/* Participant Dashboard */}
+        {/* <Route path="/session/:sessionId" element={<ParticipantDashboard />} /> */}
+
+        {/* Receipt */}
+        {/* <Route path="/receipt/:sessionId" element={<Receipt />} /> */}
+
+        {/* Thank You */}
+        {/* <Route path="/thankyou/:sessionId" element={<ThankYou />} /> */}
+
+        {/* 404 - Redirect to home */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Router>
   );
 }
 
